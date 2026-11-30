@@ -1,0 +1,2607 @@
+{
+  "info": {
+    "name": "TeqGastos · Microservicios",
+    "description": "Ejecutar las carpetas en orden (1 → 6). La 0 solo sirve si reimportas la colección con datos ya cargados. Los ids que devuelve cada POST se guardan solos en las variables de la colección.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "urlUsuarios",
+      "value": "http://localhost:8081"
+    },
+    {
+      "key": "urlRendiciones",
+      "value": "http://localhost:8084"
+    },
+    {
+      "key": "jefaturaId",
+      "value": ""
+    },
+    {
+      "key": "finanzasId",
+      "value": ""
+    },
+    {
+      "key": "matiasId",
+      "value": ""
+    },
+    {
+      "key": "javieraId",
+      "value": ""
+    },
+    {
+      "key": "diegoId",
+      "value": ""
+    },
+    {
+      "key": "ignacioId",
+      "value": ""
+    },
+    {
+      "key": "usuarioPruebaId",
+      "value": ""
+    },
+    {
+      "key": "catCombustibleId",
+      "value": ""
+    },
+    {
+      "key": "catPeajeId",
+      "value": ""
+    },
+    {
+      "key": "catEstacionamientoId",
+      "value": ""
+    },
+    {
+      "key": "catAlimentacionId",
+      "value": ""
+    },
+    {
+      "key": "catAlojamientoId",
+      "value": ""
+    },
+    {
+      "key": "catInsumosId",
+      "value": ""
+    },
+    {
+      "key": "catTransporteId",
+      "value": ""
+    },
+    {
+      "key": "catOtrosId",
+      "value": ""
+    },
+    {
+      "key": "catPruebaId",
+      "value": ""
+    },
+    {
+      "key": "rendicionId",
+      "value": ""
+    },
+    {
+      "key": "rendicionPruebaId",
+      "value": ""
+    },
+    {
+      "key": "gastoCombustibleId",
+      "value": ""
+    },
+    {
+      "key": "gastoAlimentacionId",
+      "value": ""
+    },
+    {
+      "key": "gastoPeajeId",
+      "value": ""
+    },
+    {
+      "key": "gastoPruebaId",
+      "value": ""
+    },
+    {
+      "key": "rendicion2Id",
+      "value": ""
+    },
+    {
+      "key": "gastoObservadoId",
+      "value": ""
+    },
+    {
+      "key": "gastoRechazadoId",
+      "value": ""
+    },
+    {
+      "key": "gastoAprobadoId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "0 · Recargar variables (solo si reimportas la colección)",
+      "description": "Si ya cargaste datos y vuelves a importar la colección, las variables quedan vacías. Estas dos peticiones las rellenan buscando por correo y por nombre.",
+      "item": [
+        {
+          "name": "Recargar ids de usuarios",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{urlUsuarios}}/api/usuarios"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 200\", () => pm.response.to.have.status(200));",
+                  "const m = {\"jefatura@teqmed.cl\":\"jefaturaId\",\"finanzas@teqmed.cl\":\"finanzasId\",\"tecnico@teqmed.cl\":\"matiasId\",",
+                  "           \"javiera@teqmed.cl\":\"javieraId\",\"diego@teqmed.cl\":\"diegoId\",\"ignacio@teqmed.cl\":\"ignacioId\"};",
+                  "pm.response.json().forEach(u => { if (m[u.correo]) pm.collectionVariables.set(m[u.correo], u.id); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Recargar ids de categorías",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{urlRendiciones}}/api/categorias"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 200\", () => pm.response.to.have.status(200));",
+                  "const m = {\"Combustible\":\"catCombustibleId\",\"Peaje\":\"catPeajeId\",\"Estacionamiento\":\"catEstacionamientoId\",",
+                  "           \"Alimentación\":\"catAlimentacionId\",\"Alojamiento\":\"catAlojamientoId\",\"Insumos urgentes\":\"catInsumosId\",",
+                  "           \"Transporte (taxi, bus)\":\"catTransporteId\",\"Otros\":\"catOtrosId\"};",
+                  "pm.response.json().forEach(c => { if (m[c.nombre]) pm.collectionVariables.set(m[c.nombre], c.id); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "1 · ms-usuarios",
+      "item": [
+        {
+          "name": "01 Crear jefatura (Paula)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{urlUsuarios}}/api/usuarios",
+            "description": "Primero la jefatura: su id queda guardado en la variable jefaturaId y lo usan los técnicos.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Paula Rojas\",\n  \"correo\": \"jefatura@teqmed.cl\",\n  \"clave\": \"Teq12345\",\n  \"rol\": \"JEFATURA\",\n  \"jefaturaId\": null,\n  \"tieneTarjeta\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 201\", () => pm.response.to.have.status(201));",
+                  "if (pm.response.code === 201) { pm.collectionVariables.set(\"jefaturaId\", pm.response.json().id); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "02 Crear finanzas (Andrés)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{urlUsuarios}}/api/usuarios",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Andrés Pino\",\n  \"correo\": \"finanzas@teqmed.cl\",\n  \"clave\": \"Teq12345\",\n  \"rol\": \"FINANZAS\",\n  \"jefaturaId\": null,\n  \"tieneTarjeta\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 201\", () => pm.response.to.have.status(201));",
+                  "if (pm.response.code === 201) { pm.collectionVariables.set(\"finanzasId\", pm.response.json().id); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "03 Crear técnico Matías (con tarjeta)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{urlUsuarios}}/api/usuarios",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Matías Soto\",\n  \"correo\": \"tecnico@teqmed.cl\",\n  \"clave\": \"Teq12345\",\n  \"rol\": \"TECNICO\",\n  \"jefaturaId\": {{jefaturaId}},\n  \"tieneTarjeta\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 201\", () => pm.response.to.have.status(201));",
+                  "if (pm.response.code === 201) { pm.collectionVariables.set(\"matiasId\", pm.response.json().id); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "04 Crear técnico Javiera",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{urlUsuarios}}/api/usuarios",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Javiera Muñoz\",\n  \"correo\": \"javiera@teqmed.cl\",\n  \"clave\": \"Teq12345\",\n  \"rol\": \"TECNICO\",\n  \"jefaturaId\": {{jefaturaId}},\n  \"tieneTarjeta\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 201\", () => pm.response.to.have.status(201));",
+                  "if (pm.response.code === 201) { pm.collectionVariables.set(\"javieraId\", pm.response.json().id); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "05 Crear técnico Diego (con tarjeta)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{urlUsuarios}}/api/usuarios",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Diego Fuentes\",\n  \"correo\": \"diego@teqmed.cl\",\n  \"clave\": \"Teq12345\",\n  \"rol\": \"TECNICO\",\n  \"jefaturaId\": {{jefaturaId}},\n  \"tieneTarjeta\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 201\", () => pm.response.to.have.status(201));",
+                  "if (pm.response.code === 201) { pm.collectionVariables.set(\"diegoId\", pm.response.json().id); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "06 Crear técnico Ignacio",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{urlUsuarios}}/api/usuarios",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Ignacio Vera\",\n  \"correo\": \"ignacio@teqmed.cl\",\n  \"clave\": \"Teq12345\",\n  \"rol\": \"TECNICO\",\n  \"jefaturaId\": {{jefaturaId}},\n  \"tieneTarjeta\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 201\", () => pm.response.to.have.status(201));",
+                  "if (pm.response.code === 201) { pm.collectionVariables.set(\"ignacioId\", pm.response.json().id); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Listar usuarios",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{urlUsuarios}}/api/usuarios"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Equipo de la jefatura",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{urlUsuarios}}/api/usuarios?jefaturaId={{jefaturaId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Obtener a Matías",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{urlUsuarios}}/api/usuarios/{{matiasId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Actualizar a Matías (sin tarjeta)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{urlUsuarios}}/api/usuarios/{{matiasId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Matías Soto\",\n  \"correo\": \"tecnico@teqmed.cl\",\n  \"clave\": \"Teq12345\",\n  \"rol\": \"TECNICO\",\n  \"jefaturaId\": {{jefaturaId}},\n  \"tieneTarjeta\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login correcto",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{urlUsuarios}}/api/usuarios/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"correo\": \"tecnico@teqmed.cl\",\n  \"clave\": \"Teq12345\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login incorrecto (401)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{urlUsuarios}}/api/usuarios/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"correo\": \"tecnico@teqmed.cl\",\n  \"clave\": \"12345678\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 401\", () => pm.response.to.have.status(401));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Correo repetido (409)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{urlUsuarios}}/api/usuarios",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Otro\",\n  \"correo\": \"tecnico@teqmed.cl\",\n  \"clave\": \"Teq12345\",\n  \"rol\": \"TECNICO\",\n  \"jefaturaId\": {{jefaturaId}},\n  \"tieneTarjeta\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 409\", () => pm.response.to.have.status(409));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Crear usuario de prueba",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{urlUsuarios}}/api/usuarios",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Usuario Prueba\",\n  \"correo\": \"prueba@teqmed.cl\",\n  \"clave\": \"Teq12345\",\n  \"rol\": \"TECNICO\",\n  \"jefaturaId\": {{jefaturaId}},\n  \"tieneTarjeta\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 201\", () => pm.response.to.have.status(201));",
+                  "if (pm.response.code === 201) { pm.collectionVariables.set(\"usuarioPruebaId\", pm.response.json().id); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Eliminar usuario de prueba",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{urlUsuarios}}/api/usuarios/{{usuarioPruebaId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 204\", () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "2 · Catálogos (ms-rendiciones)",
+      "item": [
+        {
+          "name": "01 Centro de costo Concepción",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{urlRendiciones}}/api/centros-costo",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"codigo\": \"CC-SERV-CONCE\",\n  \"nombre\": \"Servicio técnico Concepción\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 201\", () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "02 Centro de costo Sur",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{urlRendiciones}}/api/centros-costo",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"codigo\": \"CC-SERV-SUR\",\n  \"nombre\": \"Servicio técnico macrozona sur\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 201\", () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "03 Categoría Combustible",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{urlRendiciones}}/api/categorias",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Combustible\",\n  \"topePorGasto\": 80000,\n  \"topeDiario\": null,\n  \"permiteExceso\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 201\", () => pm.response.to.have.status(201));",
+                  "if (pm.response.code === 201) { pm.collectionVariables.set(\"catCombustibleId\", pm.response.json().id); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "04 Categoría Peaje",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{urlRendiciones}}/api/categorias",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Peaje\",\n  \"topePorGasto\": 10000,\n  \"topeDiario\": null,\n  \"permiteExceso\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 201\", () => pm.response.to.have.status(201));",
+                  "if (pm.response.code === 201) { pm.collectionVariables.set(\"catPeajeId\", pm.response.json().id); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "05 Categoría Estacionamiento",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{urlRendiciones}}/api/categorias",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Estacionamiento\",\n  \"topePorGasto\": null,\n  \"topeDiario\": 10000,\n  \"permiteExceso\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 201\", () => pm.response.to.have.status(201));",
+                  "if (pm.response.code === 201) { pm.collectionVariables.set(\"catEstacionamientoId\", pm.response.json().id); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "06 Categoría Alimentación",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{urlRendiciones}}/api/categorias",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Alimentación\",\n  \"topePorGasto\": null,\n  \"topeDiario\": 15000,\n  \"permiteExceso\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 201\", () => pm.response.to.have.status(201));",
+                  "if (pm.response.code === 201) { pm.collectionVariables.set(\"catAlimentacionId\", pm.response.json().id); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "07 Categoría Alojamiento",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{urlRendiciones}}/api/categorias",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Alojamiento\",\n  \"topePorGasto\": 60000,\n  \"topeDiario\": null,\n  \"permiteExceso\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 201\", () => pm.response.to.have.status(201));",
+                  "if (pm.response.code === 201) { pm.collectionVariables.set(\"catAlojamientoId\", pm.response.json().id); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "08 Categoría Insumos urgentes",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{urlRendiciones}}/api/categorias",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Insumos urgentes\",\n  \"topePorGasto\": 100000,\n  \"topeDiario\": null,\n  \"permiteExceso\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 201\", () => pm.response.to.have.status(201));",
+                  "if (pm.response.code === 201) { pm.collectionVariables.set(\"catInsumosId\", pm.response.json().id); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "09 Categoría Transporte",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{urlRendiciones}}/api/categorias",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Transporte (taxi, bus)\",\n  \"topePorGasto\": null,\n  \"topeDiario\": 20000,\n  \"permiteExceso\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 201\", () => pm.response.to.have.status(201));",
+                  "if (pm.response.code === 201) { pm.collectionVariables.set(\"catTransporteId\", pm.response.json().id); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "10 Categoría Otros",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{urlRendiciones}}/api/categorias",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Otros\",\n  \"topePorGasto\": 20000,\n  \"topeDiario\": null,\n  \"permiteExceso\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 201\", () => pm.response.to.have.status(201));",
+                  "if (pm.response.code === 201) { pm.collectionVariables.set(\"catOtrosId\", pm.response.json().id); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Listar categorías",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{urlRendiciones}}/api/categorias"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Listar centros de costo",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{urlRendiciones}}/api/centros-costo"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Actualizar tope de Peaje",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{urlRendiciones}}/api/categorias/{{catPeajeId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Peaje\",\n  \"topePorGasto\": 12000,\n  \"topeDiario\": null,\n  \"permiteExceso\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Crear categoría de prueba",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{urlRendiciones}}/api/categorias",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Prueba\",\n  \"topePorGasto\": 5000,\n  \"topeDiario\": null,\n  \"permiteExceso\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 201\", () => pm.response.to.have.status(201));",
+                  "if (pm.response.code === 201) { pm.collectionVariables.set(\"catPruebaId\", pm.response.json().id); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Eliminar categoría de prueba",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{urlRendiciones}}/api/categorias/{{catPruebaId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 204\", () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "3 · Rendiciones",
+      "item": [
+        {
+          "name": "01 Crear rendición de Matías",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{urlRendiciones}}/api/rendiciones",
+            "description": "El número RND y el estado BORRADOR los pone el servidor.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"usuarioId\": {{matiasId}},\n  \"titulo\": \"Comisión Los Ángeles · autoclaves\",\n  \"tipo\": \"COMISION_SERVICIO\",\n  \"destino\": \"Los Ángeles\",\n  \"desde\": \"2026-11-16\",\n  \"hasta\": \"2026-11-20\",\n  \"centroCosto\": \"CC-SERV-SUR\",\n  \"observacion\": \"Mantención preventiva en Hospital de Los Ángeles\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 201\", () => pm.response.to.have.status(201));",
+                  "if (pm.response.code === 201) { pm.collectionVariables.set(\"rendicionId\", pm.response.json().id); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Mis rendiciones (Matías)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{urlRendiciones}}/api/rendiciones?usuarioId={{matiasId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Obtener rendición",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{urlRendiciones}}/api/rendiciones/{{rendicionId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Actualizar rendición",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{urlRendiciones}}/api/rendiciones/{{rendicionId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"usuarioId\": {{matiasId}},\n  \"titulo\": \"Comisión Los Ángeles · autoclaves y monitores\",\n  \"tipo\": \"COMISION_SERVICIO\",\n  \"destino\": \"Los Ángeles\",\n  \"desde\": \"2026-11-16\",\n  \"hasta\": \"2026-11-20\",\n  \"centroCosto\": \"CC-SERV-SUR\",\n  \"observacion\": \"Mantención preventiva en Hospital de Los Ángeles\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Historial de la rendición",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{urlRendiciones}}/api/rendiciones/{{rendicionId}}/historial"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Error: período de más de 31 días (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{urlRendiciones}}/api/rendiciones",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"usuarioId\": {{matiasId}},\n  \"titulo\": \"Período demasiado largo\",\n  \"tipo\": \"GASTOS_GENERALES\",\n  \"destino\": null,\n  \"desde\": \"2026-10-01\",\n  \"hasta\": \"2026-11-20\",\n  \"centroCosto\": \"CC-SERV-SUR\",\n  \"observacion\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 400\", () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Error: comisión sin destino (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{urlRendiciones}}/api/rendiciones",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"usuarioId\": {{matiasId}},\n  \"titulo\": \"Comisión sin destino\",\n  \"tipo\": \"COMISION_SERVICIO\",\n  \"destino\": null,\n  \"desde\": \"2026-11-16\",\n  \"hasta\": \"2026-11-18\",\n  \"centroCosto\": \"CC-SERV-SUR\",\n  \"observacion\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 400\", () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Crear rendición de prueba",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{urlRendiciones}}/api/rendiciones",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"usuarioId\": {{matiasId}},\n  \"titulo\": \"Rendición para borrar\",\n  \"tipo\": \"GASTOS_GENERALES\",\n  \"destino\": null,\n  \"desde\": \"2026-11-18\",\n  \"hasta\": \"2026-11-19\",\n  \"centroCosto\": \"CC-SERV-CONCE\",\n  \"observacion\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 201\", () => pm.response.to.have.status(201));",
+                  "if (pm.response.code === 201) { pm.collectionVariables.set(\"rendicionPruebaId\", pm.response.json().id); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Eliminar rendición de prueba",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{urlRendiciones}}/api/rendiciones/{{rendicionPruebaId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 204\", () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "4 · Gastos",
+      "item": [
+        {
+          "name": "01 Gasto Combustible (sobre el tope, justificado)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{urlRendiciones}}/api/gastos",
+            "description": "Combustible permite exceso con justificación: se admite el monto completo.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rendicionId\": {{rendicionId}},\n  \"categoriaId\": {{catCombustibleId}},\n  \"fechaDocumento\": \"2026-11-16\",\n  \"tipoDocumento\": \"BOLETA\",\n  \"rutEmisor\": \"99520000-7\",\n  \"folio\": \"184001\",\n  \"proveedor\": \"Copec Ruta 5 Sur\",\n  \"monto\": 92000,\n  \"montoAdmitido\": 92000,\n  \"justificacion\": \"Viaje de ida y vuelta de 260 km con equipos\",\n  \"medioPago\": \"DINERO_PROPIO\",\n  \"centroCosto\": \"CC-SERV-SUR\",\n  \"descripcion\": \"Combustible ida a Los Ángeles\",\n  \"ordenTrabajo\": \"OT-4512\",\n  \"rutaFoto\": null,\n  \"latitud\": -37.4697,\n  \"longitud\": -72.3537,\n  \"respuestaTecnico\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 201\", () => pm.response.to.have.status(201));",
+                  "if (pm.response.code === 201) { pm.collectionVariables.set(\"gastoCombustibleId\", pm.response.json().id); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "02 Gasto Alimentación (exceso no admitido)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{urlRendiciones}}/api/gastos",
+            "description": "Tope diario de $ 15.000 que no permite exceso: se admiten 15.000 de 17.800.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rendicionId\": {{rendicionId}},\n  \"categoriaId\": {{catAlimentacionId}},\n  \"fechaDocumento\": \"2026-11-17\",\n  \"tipoDocumento\": \"BOLETA\",\n  \"rutEmisor\": \"76086428-5\",\n  \"folio\": \"5521\",\n  \"proveedor\": \"Restaurante El Alero\",\n  \"monto\": 17800,\n  \"montoAdmitido\": 15000,\n  \"justificacion\": null,\n  \"medioPago\": \"DINERO_PROPIO\",\n  \"centroCosto\": \"CC-SERV-SUR\",\n  \"descripcion\": \"Almuerzo en terreno\",\n  \"ordenTrabajo\": null,\n  \"rutaFoto\": null,\n  \"latitud\": -37.4697,\n  \"longitud\": -72.3537,\n  \"respuestaTecnico\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 201\", () => pm.response.to.have.status(201));",
+                  "if (pm.response.code === 201) { pm.collectionVariables.set(\"gastoAlimentacionId\", pm.response.json().id); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "03 Gasto Peaje (ticket, sin RUT ni folio)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{urlRendiciones}}/api/gastos",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rendicionId\": {{rendicionId}},\n  \"categoriaId\": {{catPeajeId}},\n  \"fechaDocumento\": \"2026-11-16\",\n  \"tipoDocumento\": \"TICKET\",\n  \"rutEmisor\": null,\n  \"folio\": null,\n  \"proveedor\": \"Autopista del Itata\",\n  \"monto\": 2300,\n  \"montoAdmitido\": 2300,\n  \"justificacion\": null,\n  \"medioPago\": \"FONDO_POR_RENDIR\",\n  \"centroCosto\": \"CC-SERV-SUR\",\n  \"descripcion\": \"Peaje plaza Agua Amarilla\",\n  \"ordenTrabajo\": null,\n  \"rutaFoto\": null,\n  \"latitud\": -37.4697,\n  \"longitud\": -72.3537,\n  \"respuestaTecnico\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 201\", () => pm.response.to.have.status(201));",
+                  "if (pm.response.code === 201) { pm.collectionVariables.set(\"gastoPeajeId\", pm.response.json().id); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Gastos de la rendición",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{urlRendiciones}}/api/gastos?rendicionId={{rendicionId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Gastos de Matías",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{urlRendiciones}}/api/gastos?usuarioId={{matiasId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Obtener gasto",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{urlRendiciones}}/api/gastos/{{gastoPeajeId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Actualizar gasto de peaje",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{urlRendiciones}}/api/gastos/{{gastoPeajeId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rendicionId\": {{rendicionId}},\n  \"categoriaId\": {{catPeajeId}},\n  \"fechaDocumento\": \"2026-11-16\",\n  \"tipoDocumento\": \"TICKET\",\n  \"rutEmisor\": null,\n  \"folio\": null,\n  \"proveedor\": \"Autopista del Itata\",\n  \"monto\": 2600,\n  \"montoAdmitido\": 2600,\n  \"justificacion\": null,\n  \"medioPago\": \"FONDO_POR_RENDIR\",\n  \"centroCosto\": \"CC-SERV-SUR\",\n  \"descripcion\": \"Peaje plaza Agua Amarilla (ida y vuelta)\",\n  \"ordenTrabajo\": null,\n  \"rutaFoto\": null,\n  \"latitud\": -37.4697,\n  \"longitud\": -72.3537,\n  \"respuestaTecnico\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "¿Es duplicado? (sí: devuelve el RND)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{urlRendiciones}}/api/gastos/duplicado?rut=99520000-7&folio=184001"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "¿Es duplicado? (no: devuelve null)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{urlRendiciones}}/api/gastos/duplicado?rut=12345678-5&folio=1001"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Acumulado del día en Alimentación",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{urlRendiciones}}/api/gastos/acumulado?usuarioId={{matiasId}}&categoriaId={{catAlimentacionId}}&fecha=2026-11-17"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Error: comprobante duplicado (409)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{urlRendiciones}}/api/gastos",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rendicionId\": {{rendicionId}},\n  \"categoriaId\": {{catCombustibleId}},\n  \"fechaDocumento\": \"2026-11-18\",\n  \"tipoDocumento\": \"BOLETA\",\n  \"rutEmisor\": \"99520000-7\",\n  \"folio\": \"184001\",\n  \"proveedor\": \"Copec Ruta 5 Sur\",\n  \"monto\": 30000,\n  \"montoAdmitido\": 30000,\n  \"justificacion\": null,\n  \"medioPago\": \"DINERO_PROPIO\",\n  \"centroCosto\": \"CC-SERV-SUR\",\n  \"descripcion\": \"Mismo comprobante otra vez\",\n  \"ordenTrabajo\": null,\n  \"rutaFoto\": null,\n  \"latitud\": -37.4697,\n  \"longitud\": -72.3537,\n  \"respuestaTecnico\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 409\", () => pm.response.to.have.status(409));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Error: RUT inválido (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{urlRendiciones}}/api/gastos",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rendicionId\": {{rendicionId}},\n  \"categoriaId\": {{catOtrosId}},\n  \"fechaDocumento\": \"2026-11-18\",\n  \"tipoDocumento\": \"BOLETA\",\n  \"rutEmisor\": \"99520000-8\",\n  \"folio\": \"777\",\n  \"proveedor\": \"Ferretería\",\n  \"monto\": 5000,\n  \"montoAdmitido\": 5000,\n  \"justificacion\": null,\n  \"medioPago\": \"DINERO_PROPIO\",\n  \"centroCosto\": \"CC-SERV-SUR\",\n  \"descripcion\": \"RUT con dígito verificador malo\",\n  \"ordenTrabajo\": null,\n  \"rutaFoto\": null,\n  \"latitud\": -37.4697,\n  \"longitud\": -72.3537,\n  \"respuestaTecnico\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 400\", () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Crear gasto de prueba",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{urlRendiciones}}/api/gastos",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rendicionId\": {{rendicionId}},\n  \"categoriaId\": {{catOtrosId}},\n  \"fechaDocumento\": \"2026-11-18\",\n  \"tipoDocumento\": \"BOLETA\",\n  \"rutEmisor\": \"12345678-5\",\n  \"folio\": \"1001\",\n  \"proveedor\": \"Librería\",\n  \"monto\": 3000,\n  \"montoAdmitido\": 3000,\n  \"justificacion\": null,\n  \"medioPago\": \"DINERO_PROPIO\",\n  \"centroCosto\": \"CC-SERV-SUR\",\n  \"descripcion\": \"Gasto para borrar\",\n  \"ordenTrabajo\": null,\n  \"rutaFoto\": null,\n  \"latitud\": -37.4697,\n  \"longitud\": -72.3537,\n  \"respuestaTecnico\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 201\", () => pm.response.to.have.status(201));",
+                  "if (pm.response.code === 201) { pm.collectionVariables.set(\"gastoPruebaId\", pm.response.json().id); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Eliminar gasto de prueba",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{urlRendiciones}}/api/gastos/{{gastoPruebaId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 204\", () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "5 · Flujo completo (técnico → jefatura → finanzas → pago)",
+      "item": [
+        {
+          "name": "01 Técnico envía la rendición",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{urlRendiciones}}/api/rendiciones/{{rendicionId}}/enviar",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"usuarioId\": {{matiasId}},\n  \"comentario\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "02 Bandeja de la jefatura",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{urlRendiciones}}/api/rendiciones?usuarioIds={{matiasId}},{{javieraId}},{{diegoId}},{{ignacioId}}&estado=ENVIADA",
+            "description": "La app obtiene los ids del equipo desde ms-usuarios (GET /api/usuarios?jefaturaId=) y los pasa aquí."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "03 Jefatura aprueba Combustible",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{urlRendiciones}}/api/gastos/{{gastoCombustibleId}}/resolver",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estado\": \"APROBADO\",\n  \"usuarioId\": {{jefaturaId}},\n  \"montoAprobado\": 92000,\n  \"comentario\": null,\n  \"motivo\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "04 Jefatura aprueba Alimentación",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{urlRendiciones}}/api/gastos/{{gastoAlimentacionId}}/resolver",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estado\": \"APROBADO\",\n  \"usuarioId\": {{jefaturaId}},\n  \"montoAprobado\": 15000,\n  \"comentario\": null,\n  \"motivo\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "05 Jefatura aprueba Peaje",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{urlRendiciones}}/api/gastos/{{gastoPeajeId}}/resolver",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estado\": \"APROBADO\",\n  \"usuarioId\": {{jefaturaId}},\n  \"montoAprobado\": 2600,\n  \"comentario\": null,\n  \"motivo\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "06 Jefatura finaliza: aprobada",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{urlRendiciones}}/api/rendiciones/{{rendicionId}}/estado",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estado\": \"APROBADA_JEFATURA\",\n  \"usuarioId\": {{jefaturaId}},\n  \"comentario\": \"Aprobada por jefatura\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "07 Bandeja de Finanzas",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{urlRendiciones}}/api/rendiciones?estado=APROBADA_JEFATURA"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "08 Finanzas aprueba",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{urlRendiciones}}/api/rendiciones/{{rendicionId}}/aprobar-finanzas",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"usuarioId\": {{finanzasId}},\n  \"comentario\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "09 Rendiciones listas para pagar",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{urlRendiciones}}/api/rendiciones?estado=APROBADA_FINANZAS"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "10 Finanzas registra el pago",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{urlRendiciones}}/api/pagos",
+            "description": "Monto = lo aprobado pagado con dinero propio (92.000 + 15.000). El peaje fue con fondo por rendir.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fecha\": null,\n  \"numeroOperacion\": \"OP-123456\",\n  \"monto\": 107000,\n  \"observacion\": \"Reembolso dinero propio: combustible + alimentación\",\n  \"usuarioFinanzasId\": {{finanzasId}},\n  \"rendicionIds\": [\n    {{rendicionId}}\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 201\", () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "11 Historial completo",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{urlRendiciones}}/api/rendiciones/{{rendicionId}}/historial"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "12 Listar pagos",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{urlRendiciones}}/api/pagos"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "6 · Observar, rechazar y reenviar",
+      "description": "Crea su propia rendición, así no choca con la de la carpeta 5 (que ya quedó pagada). Ejecutar en orden.",
+      "item": [
+        {
+          "name": "01 Crear otra rendición de Matías",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{urlRendiciones}}/api/rendiciones",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"usuarioId\": {{matiasId}},\n  \"titulo\": \"Visitas Concepción · noviembre\",\n  \"tipo\": \"GASTOS_GENERALES\",\n  \"destino\": null,\n  \"desde\": \"2026-11-18\",\n  \"hasta\": \"2026-11-21\",\n  \"centroCosto\": \"CC-SERV-CONCE\",\n  \"observacion\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 201\", () => pm.response.to.have.status(201));",
+                  "if (pm.response.code === 201) { pm.collectionVariables.set(\"rendicion2Id\", pm.response.json().id); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "02 Gasto Alimentación (será observado)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{urlRendiciones}}/api/gastos",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rendicionId\": {{rendicion2Id}},\n  \"categoriaId\": {{catAlimentacionId}},\n  \"fechaDocumento\": \"2026-11-19\",\n  \"tipoDocumento\": \"BOLETA\",\n  \"rutEmisor\": \"76086428-5\",\n  \"folio\": \"6001\",\n  \"proveedor\": \"Restaurante El Alero\",\n  \"monto\": 12000,\n  \"montoAdmitido\": 12000,\n  \"justificacion\": null,\n  \"medioPago\": \"DINERO_PROPIO\",\n  \"centroCosto\": \"CC-SERV-SUR\",\n  \"descripcion\": \"Almuerzo en Hospital Regional\",\n  \"ordenTrabajo\": null,\n  \"rutaFoto\": null,\n  \"latitud\": -37.4697,\n  \"longitud\": -72.3537,\n  \"respuestaTecnico\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 201\", () => pm.response.to.have.status(201));",
+                  "if (pm.response.code === 201) { pm.collectionVariables.set(\"gastoObservadoId\", pm.response.json().id); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "03 Gasto Peaje (será rechazado)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{urlRendiciones}}/api/gastos",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rendicionId\": {{rendicion2Id}},\n  \"categoriaId\": {{catPeajeId}},\n  \"fechaDocumento\": \"2026-11-19\",\n  \"tipoDocumento\": \"TICKET\",\n  \"rutEmisor\": null,\n  \"folio\": null,\n  \"proveedor\": \"Autopista del Itata\",\n  \"monto\": 2300,\n  \"montoAdmitido\": 2300,\n  \"justificacion\": null,\n  \"medioPago\": \"FONDO_POR_RENDIR\",\n  \"centroCosto\": \"CC-SERV-SUR\",\n  \"descripcion\": \"Peaje sin relación con la visita\",\n  \"ordenTrabajo\": null,\n  \"rutaFoto\": null,\n  \"latitud\": -37.4697,\n  \"longitud\": -72.3537,\n  \"respuestaTecnico\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 201\", () => pm.response.to.have.status(201));",
+                  "if (pm.response.code === 201) { pm.collectionVariables.set(\"gastoRechazadoId\", pm.response.json().id); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "04 Gasto Otros (será aprobado)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{urlRendiciones}}/api/gastos",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rendicionId\": {{rendicion2Id}},\n  \"categoriaId\": {{catOtrosId}},\n  \"fechaDocumento\": \"2026-11-20\",\n  \"tipoDocumento\": \"BOLETA\",\n  \"rutEmisor\": \"12345678-5\",\n  \"folio\": \"2002\",\n  \"proveedor\": \"Librería Concepción\",\n  \"monto\": 8000,\n  \"montoAdmitido\": 8000,\n  \"justificacion\": null,\n  \"medioPago\": \"DINERO_PROPIO\",\n  \"centroCosto\": \"CC-SERV-SUR\",\n  \"descripcion\": \"Carpetas para informes técnicos\",\n  \"ordenTrabajo\": null,\n  \"rutaFoto\": null,\n  \"latitud\": -37.4697,\n  \"longitud\": -72.3537,\n  \"respuestaTecnico\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 201\", () => pm.response.to.have.status(201));",
+                  "if (pm.response.code === 201) { pm.collectionVariables.set(\"gastoAprobadoId\", pm.response.json().id); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "05 Técnico envía",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{urlRendiciones}}/api/rendiciones/{{rendicion2Id}}/enviar",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"usuarioId\": {{matiasId}},\n  \"comentario\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "06 Jefatura aprueba Otros",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{urlRendiciones}}/api/gastos/{{gastoAprobadoId}}/resolver",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estado\": \"APROBADO\",\n  \"usuarioId\": {{jefaturaId}},\n  \"montoAprobado\": 8000,\n  \"comentario\": null,\n  \"motivo\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "07 Jefatura observa Alimentación",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{urlRendiciones}}/api/gastos/{{gastoObservadoId}}/resolver",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estado\": \"OBSERVADO\",\n  \"usuarioId\": {{jefaturaId}},\n  \"montoAprobado\": null,\n  \"comentario\": \"La boleta no se lee bien, adjunta una foto más clara\",\n  \"motivo\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "08 Jefatura rechaza Peaje",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{urlRendiciones}}/api/gastos/{{gastoRechazadoId}}/resolver",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estado\": \"RECHAZADO\",\n  \"usuarioId\": {{jefaturaId}},\n  \"montoAprobado\": null,\n  \"comentario\": null,\n  \"motivo\": \"NO_RELACIONADO\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "09 Error: observar con comentario corto (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{urlRendiciones}}/api/gastos/{{gastoAprobadoId}}/resolver",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estado\": \"OBSERVADO\",\n  \"usuarioId\": {{jefaturaId}},\n  \"montoAprobado\": null,\n  \"comentario\": \"corto\",\n  \"motivo\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 400\", () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "10 Jefatura finaliza: vuelve al técnico",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{urlRendiciones}}/api/rendiciones/{{rendicion2Id}}/estado",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estado\": \"OBSERVADA\",\n  \"usuarioId\": {{jefaturaId}},\n  \"comentario\": \"Devuelta al técnico con observaciones\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "11 Error: reenviar sin responder (409)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{urlRendiciones}}/api/rendiciones/{{rendicion2Id}}/enviar",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"usuarioId\": {{matiasId}},\n  \"comentario\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 409\", () => pm.response.to.have.status(409));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "12 Técnico responde la observación",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{urlRendiciones}}/api/gastos/{{gastoObservadoId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rendicionId\": {{rendicion2Id}},\n  \"categoriaId\": {{catAlimentacionId}},\n  \"fechaDocumento\": \"2026-11-19\",\n  \"tipoDocumento\": \"BOLETA\",\n  \"rutEmisor\": \"76086428-5\",\n  \"folio\": \"6001\",\n  \"proveedor\": \"Restaurante El Alero\",\n  \"monto\": 12000,\n  \"montoAdmitido\": 12000,\n  \"justificacion\": null,\n  \"medioPago\": \"DINERO_PROPIO\",\n  \"centroCosto\": \"CC-SERV-SUR\",\n  \"descripcion\": \"Almuerzo en Hospital Regional\",\n  \"ordenTrabajo\": null,\n  \"rutaFoto\": null,\n  \"latitud\": -37.4697,\n  \"longitud\": -72.3537,\n  \"respuestaTecnico\": \"Adjunté una foto nueva y legible\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "13 Técnico reenvía",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{urlRendiciones}}/api/rendiciones/{{rendicion2Id}}/enviar",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"usuarioId\": {{matiasId}},\n  \"comentario\": \"Reenviada con la observación respondida\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "14 Jefatura aprueba Alimentación",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{urlRendiciones}}/api/gastos/{{gastoObservadoId}}/resolver",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estado\": \"APROBADO\",\n  \"usuarioId\": {{jefaturaId}},\n  \"montoAprobado\": 12000,\n  \"comentario\": null,\n  \"motivo\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "15 Jefatura finaliza: aprobada",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{urlRendiciones}}/api/rendiciones/{{rendicion2Id}}/estado",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estado\": \"APROBADA_JEFATURA\",\n  \"usuarioId\": {{jefaturaId}},\n  \"comentario\": \"Aprobada por jefatura\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "16 Finanzas rechaza la rendición",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{urlRendiciones}}/api/rendiciones/{{rendicion2Id}}/estado",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estado\": \"RECHAZADA\",\n  \"usuarioId\": {{finanzasId}},\n  \"comentario\": \"Gastos fuera de la política de viajes\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "17 Historial (todo el recorrido)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{urlRendiciones}}/api/rendiciones/{{rendicion2Id}}/historial"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Responde 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
