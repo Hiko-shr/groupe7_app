@@ -21,6 +21,9 @@ android {
     }
 
     buildTypes {
+        debug {
+            enableUnitTestCoverage = true      // reporte de cobertura de las pruebas unitarias
+        }
         release {
             optimization {
                 enable = false
@@ -33,6 +36,9 @@ android {
     }
     buildFeatures {
         compose = true
+    }
+    testOptions {
+        unitTests.isReturnDefaultValues = true // si algo de Android se cuela en una prueba, no la bota
     }
 }
 
@@ -74,7 +80,10 @@ dependencies {
 
     // --- FIN NUEVAS DEPENDENCIAS ---
 
+    // Pruebas unitarias: JUnit + MockK (objetos simulados) + corrutinas de prueba
     testImplementation(libs.junit)
+    testImplementation(libs.mockk)
+    testImplementation(libs.kotlinx.coroutines.test)
     androidTestImplementation(platform(libs.androidx.compose.bom))
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)
     androidTestImplementation(libs.androidx.espresso.core)
