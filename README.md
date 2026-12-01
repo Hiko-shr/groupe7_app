@@ -13,7 +13,7 @@ Asignatura DSY1105 · Desarrollo de Aplicaciones Móviles · Duoc UC · Evaluaci
 | Nombre | GitHub |
 |---|---|
 | Benjamín Carrillo | [@BenjaminCarrillo](https://github.com/BenjaminCarrillo) |
-| _(completar nombre)_ Hernández | [@Hiko-shr](https://github.com/Hiko-shr) |
+| Hileok Hernández | [@Hiko-shr](https://github.com/Hiko-shr) |
 
 **Repositorios**
 
