@@ -20,11 +20,21 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    signingConfigs {
+        create("release") {
+            storeFile = file("keystore/teqgastos.jks")
+            storePassword = "C0ntr4s3n4"
+            keyAlias = "teqgastos"
+            keyPassword = "C0ntr4s3n4"
+        }
+    }
+
     buildTypes {
         debug {
             enableUnitTestCoverage = true      // reporte de cobertura de las pruebas unitarias
         }
         release {
+            signingConfig = signingConfigs.getByName("release")
             optimization {
                 enable = false
             }
